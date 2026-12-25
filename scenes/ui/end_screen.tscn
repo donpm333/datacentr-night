@@ -1,0 +1,166 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/end_screen.gd" id="1_end"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 32.0
+content_margin_top = 28.0
+content_margin_right = 32.0
+content_margin_bottom = 28.0
+bg_color = Color(0.08, 0.08, 0.078, 0.97)
+border_width_left = 3
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.31, 0.643, 0.58, 0.55)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stats"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+bg_color = Color(0.078, 0.078, 0.075, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.31, 0.643, 0.58, 0.16)
+border_width_left = 3
+border_color = Color(0.31, 0.643, 0.58, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary_hover"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.31, 0.643, 0.58, 0.28)
+border_width_left = 4
+border_color = Color(0.31, 0.643, 0.58, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.078, 0.078, 0.075, 1)
+border_width_left = 2
+border_color = Color(0.561, 0.545, 0.518, 0.4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary_hover"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.14, 0.18, 0.24, 1)
+border_width_left = 4
+border_color = Color(0.922, 0.902, 0.875, 0.8)
+
+[node name="EndScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 30
+visible = false
+script = ExtResource("1_end")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.078, 0.078, 0.075, 0.78)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.643, 0.58, 1)
+theme_override_font_sizes/font_size = 30
+text = "СМЕНА ЗАВЕРШЕНА"
+horizontal_alignment = 1
+
+[node name="ReasonLabel" type="Label" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.922, 0.902, 0.875, 1)
+theme_override_font_sizes/font_size = 15
+text = "Ночная смена успешно завершена"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StatsPanel" type="PanelContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stats")
+
+[node name="StatsVBox" type="VBoxContainer" parent="Center/Panel/VBox/StatsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TimeStatLabel" type="Label" parent="Center/Panel/VBox/StatsPanel/StatsVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.922, 0.902, 0.875, 1)
+theme_override_font_sizes/font_size = 16
+text = "Время: 05:00"
+
+[node name="StabilityStatLabel" type="Label" parent="Center/Panel/VBox/StatsPanel/StatsVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.922, 0.902, 0.875, 1)
+theme_override_font_sizes/font_size = 16
+text = "Стабильность: 100%"
+
+[node name="ResolvedStatLabel" type="Label" parent="Center/Panel/VBox/StatsPanel/StatsVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.922, 0.902, 0.875, 1)
+theme_override_font_sizes/font_size = 16
+text = "Тревог устранено в этой смене: 0"
+
+[node name="BestResultLabel" type="Label" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.561, 0.545, 0.518, 1)
+theme_override_font_sizes/font_size = 14
+text = "Рекордов пока нет"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="ButtonsBox" type="HBoxContainer" parent="Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayAgainButton" type="Button" parent="Center/Panel/VBox/ButtonsBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.922, 0.902, 0.875, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_primary_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_primary_hover")
+text = "ИГРАТЬ СНОВА"
+
+[node name="MainMenuButton" type="Button" parent="Center/Panel/VBox/ButtonsBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.561, 0.545, 0.518, 1)
+theme_override_colors/font_hover_color = Color(0.922, 0.902, 0.875, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_secondary_hover")
+text = "ГЛАВНОЕ МЕНЮ"

@@ -1,0 +1,26 @@
+Использованные внешние и созданные ресурсы проекта "Ночная смена: Защита дата-центра":
+
+1. Музыка: "160 BPM Electronic Loop" (music_main_loop.mp3)
+   Автор: RUOK
+   Источник: https://opengameart.org/content/160bpm-electronic-loop
+   Лицензия: CC0 1.0 Universal (Public Domain)
+
+2. 3D-модели (assets/models/*.glb):
+   Созданы в Blender 4.0.2 специально для проекта (server_rack, control_desk, breaker_box, cooling_unit, security_door_frame).
+
+3. Звуковые эффекты (assets/audio/*.wav):
+   Синтезированы процедурно специально для проекта (16-bit PCM WAV, 44100 Hz).
+
+4. Модель кота: «Cat» (night_cat.glb), автор madtrollstudio.
+   Источник: https://poly.pizza/m/YvVobPlTlQ
+   Использована копия: https://github.com/druboni/find-the-cat/blob/main/assets/characters/cat.glb
+   Лицензия: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+   Игровые изменения: затемнение материала, светящиеся глаза и анимация движения.
+
+5. Жуки, пылесос, люк, утилизатор и предметы секретов собраны в Godot специально
+   для проекта. bug_scratch.wav, bug_click.wav, vacuum_motor.wav, night_meow.wav
+   и bug_catch.wav синтезированы специально для проекта.
+
+6. Логотип Казанского государственного энергетического университета.
+   Официальный ресурс: https://kgeu.ru/local/static/img/logo--blue.svg
+   Использован на экране внутриигрового монитора как отсылка к КГЭУ.

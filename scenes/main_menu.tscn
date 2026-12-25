@@ -1,0 +1,158 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://scenes/level/datacenter_level.tscn" id="2_level"]
+
+[sub_resource type="Environment" id="Environment_menu"]
+background_mode = 1
+background_color = Color(0.05, 0.05, 0.048, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.14, 0.14, 0.135, 1)
+ambient_light_energy = 0.22
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 2.2
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.12
+glow_hdr_threshold = 1.15
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.016
+volumetric_fog_albedo = Color(0.75, 0.75, 0.72, 1)
+volumetric_fog_emission = Color(0, 0, 0, 1)
+volumetric_fog_anisotropy = 0.35
+volumetric_fog_length = 32.0
+adjustment_enabled = true
+adjustment_contrast = 1.12
+adjustment_saturation = 0.86
+
+[sub_resource type="Gradient" id="Gradient_scrim"]
+offsets = PackedFloat32Array(0, 0.48, 1)
+colors = PackedColorArray(0.05, 0.05, 0.048, 0.84, 0.05, 0.05, 0.048, 0.35, 0.05, 0.05, 0.048, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_scrim"]
+gradient = SubResource("Gradient_scrim")
+width = 256
+height = 16
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_normal"]
+content_margin_left = 0.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hover"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[node name="MainMenu" type="Node3D"]
+script = ExtResource("1_menu")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_menu")
+
+[node name="DatacenterLevel" parent="." instance=ExtResource("2_level")]
+
+[node name="MenuCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.55, -4.4)
+current = true
+fov = 68.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="LeftScrim" type="TextureRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_scrim")
+expand_mode = 1
+
+[node name="LeftColumn" type="VBoxContainer" parent="UI"]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = 88.0
+offset_right = 540.0
+offset_bottom = -52.0
+grow_vertical = 2
+theme_override_constants/separation = 32
+
+[node name="TitleBlock" type="VBoxContainer" parent="UI/LeftColumn"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TitleLabel" type="Label" parent="UI/LeftColumn/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.922, 0.902, 0.875, 1)
+theme_override_font_sizes/font_size = 54
+text = "НОЧНАЯ СМЕНА"
+
+[node name="SubtitleLabel" type="Label" parent="UI/LeftColumn/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.561, 0.545, 0.518, 0.95)
+theme_override_font_sizes/font_size = 17
+text = "ЗАЩИТА ДАТА-ЦЕНТРА"
+
+[node name="SpacerTop" type="Control" parent="UI/LeftColumn"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="ButtonsBox" type="VBoxContainer" parent="UI/LeftColumn"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 6
+
+[node name="StartButton" type="Button" parent="UI/LeftColumn/ButtonsBox"]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.8, 0.77, 1)
+theme_override_colors/font_hover_color = Color(0.98, 0.97, 0.95, 1)
+theme_override_colors/font_focus_color = Color(0.98, 0.97, 0.95, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_normal")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hover")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hover")
+text = "НАЧАТЬ СМЕНУ"
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="UI/LeftColumn/ButtonsBox"]
+custom_minimum_size = Vector2(260, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.54, 0.52, 1)
+theme_override_colors/font_hover_color = Color(0.82, 0.22, 0.22, 1)
+theme_override_colors/font_focus_color = Color(0.82, 0.22, 0.22, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxEmpty_normal")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hover")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hover")
+text = "ВЫХОД"
+alignment = 0
+
+[node name="SpacerBottom" type="Control" parent="UI/LeftColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BottomInfo" type="VBoxContainer" parent="UI/LeftColumn"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BestResultLabel" type="Label" parent="UI/LeftColumn/BottomInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.73, 0.7, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "Рекордов пока нет"
+
+[node name="ControlsLabel" type="Label" parent="UI/LeftColumn/BottomInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.52, 0.5, 0.48, 0.85)
+theme_override_font_sizes/font_size = 13
+text = "WASD — ходьба   /   SHIFT — бег   /   E — действие\nЛКМ — пылесос   /   F — вспышка   /   ESC — пауза"

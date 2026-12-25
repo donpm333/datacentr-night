@@ -1,0 +1,102 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/breaker_panel.gd" id="1_panel"]
+[ext_resource type="PackedScene" path="res://assets/models/breaker_box.glb" id="2_model"]
+[ext_resource type="Script" path="res://scripts/breaker_switch.gd" id="3_switch"]
+[ext_resource type="Script" path="res://scripts/power_button.gd" id="4_btn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_switch"]
+size = Vector3(0.22, 0.36, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_lever"]
+albedo_color = Color(0.55, 0.62, 0.72, 1)
+metallic = 0.7
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_lever"]
+material = SubResource("Mat_lever")
+size = Vector3(0.08, 0.22, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_led"]
+size = Vector3(0.08, 0.04, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_btn"]
+size = Vector3(0.38, 0.2, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_btn"]
+size = Vector3(0.32, 0.14, 0.08)
+
+[node name="BreakerPanel" type="Node3D"]
+script = ExtResource("1_panel")
+
+[node name="BreakerModel" parent="." instance=ExtResource("2_model")]
+
+[node name="Switch1" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.12, 0.28)
+script = ExtResource("3_switch")
+switch_index = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch1"]
+shape = SubResource("BoxShape3D_switch")
+
+[node name="LeverPivot" type="Node3D" parent="Switch1"]
+
+[node name="LeverMesh" type="MeshInstance3D" parent="Switch1/LeverPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.04)
+mesh = SubResource("BoxMesh_lever")
+
+[node name="LedMesh" type="MeshInstance3D" parent="Switch1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.02)
+mesh = SubResource("BoxMesh_led")
+
+[node name="Switch2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.28)
+script = ExtResource("3_switch")
+switch_index = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch2"]
+shape = SubResource("BoxShape3D_switch")
+
+[node name="LeverPivot" type="Node3D" parent="Switch2"]
+
+[node name="LeverMesh" type="MeshInstance3D" parent="Switch2/LeverPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.04)
+mesh = SubResource("BoxMesh_lever")
+
+[node name="LedMesh" type="MeshInstance3D" parent="Switch2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.02)
+mesh = SubResource("BoxMesh_led")
+
+[node name="Switch3" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0.12, 0.28)
+script = ExtResource("3_switch")
+switch_index = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switch3"]
+shape = SubResource("BoxShape3D_switch")
+
+[node name="LeverPivot" type="Node3D" parent="Switch3"]
+
+[node name="LeverMesh" type="MeshInstance3D" parent="Switch3/LeverPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.04)
+mesh = SubResource("BoxMesh_lever")
+
+[node name="LedMesh" type="MeshInstance3D" parent="Switch3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.02)
+mesh = SubResource("BoxMesh_led")
+
+[node name="PowerButton" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, 0.29)
+script = ExtResource("4_btn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PowerButton"]
+shape = SubResource("BoxShape3D_btn")
+
+[node name="ButtonMesh" type="MeshInstance3D" parent="PowerButton"]
+mesh = SubResource("BoxMesh_btn")
+
+[node name="PanelLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.85)
+light_color = Color(0.31, 0.643, 0.58, 1)
+light_energy = 1.2
+omni_range = 5.5

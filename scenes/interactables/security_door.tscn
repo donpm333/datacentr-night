@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/security_door.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/security_door_frame.glb" id="2_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(2.4, 2.7, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="Mat_bolt"]
+albedo_color = Color(0.28, 0.33, 0.4, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_bolt"]
+material = SubResource("Mat_bolt")
+size = Vector3(1.55, 0.16, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lamp"]
+size = Vector3(0.32, 0.14, 0.14)
+
+[node name="SecurityDoor" type="StaticBody3D"]
+script = ExtResource("1_script")
+prompt_text = "Удерживайте [E] - заблокировать дверь"
+hold_duration = 2.4
+
+[node name="DoorModel" parent="." instance=ExtResource("2_model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+shape = SubResource("BoxShape3D_door")
+
+[node name="BoltMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.28)
+mesh = SubResource("BoxMesh_bolt")
+
+[node name="LampMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.52, 0.32)
+mesh = SubResource("BoxMesh_lamp")
+
+[node name="AlarmLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0.65)
+light_color = Color(0.31, 0.643, 0.58, 1)
+light_energy = 1.0
+omni_range = 6.0

@@ -1,0 +1,59 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/cooling_console.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/cooling_unit.glb" id="2_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cool"]
+size = Vector3(1.85, 2.2, 1.15)
+
+[sub_resource type="StandardMaterial3D" id="Mat_blade"]
+albedo_color = Color(0.24, 0.3, 0.38, 1)
+metallic = 0.65
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_blade"]
+material = SubResource("Mat_blade")
+size = Vector3(0.46, 0.08, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_strip"]
+size = Vector3(1.4, 0.1, 0.06)
+
+[node name="CoolingConsole" type="StaticBody3D"]
+script = ExtResource("1_script")
+prompt_text = "[E] Перезапустить систему охлаждения"
+
+[node name="CoolingModel" parent="." instance=ExtResource("2_model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("BoxShape3D_cool")
+
+[node name="FanLeft" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 1.55, 0.58)
+
+[node name="Blade1" type="MeshInstance3D" parent="FanLeft"]
+mesh = SubResource("BoxMesh_blade")
+
+[node name="Blade2" type="MeshInstance3D" parent="FanLeft"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_blade")
+
+[node name="FanRight" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.55, 0.58)
+
+[node name="Blade1" type="MeshInstance3D" parent="FanRight"]
+mesh = SubResource("BoxMesh_blade")
+
+[node name="Blade2" type="MeshInstance3D" parent="FanRight"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_blade")
+
+[node name="StatusStrip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0.58)
+mesh = SubResource("BoxMesh_strip")
+
+[node name="StatusLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 1.15)
+light_color = Color(0.31, 0.643, 0.58, 1)
+light_energy = 1.4
+omni_range = 6.5

@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://fqf54qcm81ac"]
+
+[ext_resource type="Script" uid="uid://dtn4x50l2srxh" path="res://scripts/main_controller.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://dde5j4kjqslga" path="res://scripts/shift_manager.gd" id="2_shift"]
+[ext_resource type="Script" uid="uid://cvydcgtr3s4lc" path="res://scripts/audio_manager.gd" id="3_audio"]
+[ext_resource type="PackedScene" path="res://scenes/level/datacenter_level.tscn" id="4_level"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/cooling_minigame.tscn" id="7_minigame"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="8_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/end_screen.tscn" id="9_end"]
+
+[sub_resource type="Environment" id="Environment_datacenter"]
+background_mode = 1
+background_color = Color(0.05, 0.05, 0.048, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.14, 0.14, 0.135, 1)
+ambient_light_energy = 0.22
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 2.2
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.12
+glow_hdr_threshold = 1.15
+fog_enabled = true
+fog_light_color = Color(0.04, 0.06, 0.095, 1)
+fog_density = 0.022
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.014
+volumetric_fog_albedo = Color(0.75, 0.75, 0.72, 1)
+volumetric_fog_anisotropy = 0.35
+volumetric_fog_length = 32.0
+adjustment_enabled = true
+adjustment_contrast = 1.12
+adjustment_saturation = 0.86
+
+[node name="Main" type="Node3D" unique_id=1661635920]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=190711630]
+environment = SubResource("Environment_datacenter")
+
+[node name="ShiftManager" type="Node" parent="." unique_id=1997563111]
+script = ExtResource("2_shift")
+
+[node name="AudioManager" type="Node" parent="." unique_id=14400423]
+script = ExtResource("3_audio")
+
+[node name="DatacenterLevel" parent="." unique_id=315587932 instance=ExtResource("4_level")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04117632, -0.044344902, 0.0051107407)
+
+[node name="Player" parent="." unique_id=1410062526 instance=ExtResource("5_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 2.5)
+
+[node name="UI" type="Node" parent="." unique_id=682794017]
+
+[node name="HUD" parent="UI" unique_id=1533122007 instance=ExtResource("6_hud")]
+
+[node name="CoolingMinigame" parent="UI" unique_id=1476157198 instance=ExtResource("7_minigame")]
+
+[node name="PauseMenu" parent="UI" unique_id=1006317088 instance=ExtResource("8_pause")]
+
+[node name="EndScreen" parent="UI" unique_id=454898807 instance=ExtResource("9_end")]
